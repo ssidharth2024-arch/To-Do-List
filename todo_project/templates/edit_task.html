@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block title %}Edit Task - My To-Do List{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <div class="card form-card">
+        <div class="card-header">
+            <h2 class="card-title">Edit Task</h2>
+            <p class="card-subtitle">Update your task details below.</p>
+        </div>
+
+        <form method="POST" action="{% url 'edit_task' task.id %}" class="task-form">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label for="title" class="form-label">Task Title <span class="required">*</span></label>
+                <input
+                    type="text"
+                    id="title"
+                    name="title"
+                    class="form-control"
+                    placeholder="Enter task title"
+                    value="{{ task.title }}"
+                    required
+                    autofocus
+                >
+                <small class="form-help">Title cannot be empty.</small>
+            </div>
+
+            <div class="form-group">
+                <label for="description" class="form-label">Description <span class="text-muted">(Optional)</span></label>
+                <textarea
+                    id="description"
+                    name="description"
+                    rows="4"
+                    class="form-control"
+                    placeholder="Enter task description (optional)"
+                >{{ task.description }}</textarea>
+                <small class="form-help">Modify notes, instructions, or details.</small>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Current Status</label>
+                <div>
+                    {% if task.completed %}
+                        <span class="badge badge-success">Completed</span>
+                    {% else %}
+                        <span class="badge badge-warning">Pending</span>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Update Task</button>
+                <a href="{% url 'home' %}" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
